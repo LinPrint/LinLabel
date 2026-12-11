@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+case "$1" in
+  purge)
+    rm -rf /opt/linlabel
+    rm -f /root/linlabel-zugang.txt
+    getent passwd linlabel >/dev/null && userdel linlabel 2>/dev/null || true
+    ;;
+esac
+[ -d /run/systemd/system ] && systemctl daemon-reload || true
+exit 0

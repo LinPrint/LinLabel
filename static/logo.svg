@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>LinLabel</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#159aa3"/><stop offset="1" stop-color="#0b5a61"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 8h32l14 14v30a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="url(#g)"/>
+  <path d="M42 8v10a4 4 0 0 0 4 4h10z" fill="#7fd3cf"/>
+  <circle cx="16" cy="18" r="3.2" fill="#fff"/>
+  <g fill="#fff">
+    <rect x="13" y="32" width="2.6" height="14" rx=".5"/><rect x="17.6" y="32" width="1.3" height="14" rx=".5"/>
+    <rect x="21" y="32" width="3.4" height="14" rx=".5"/><rect x="26.4" y="32" width="1.3" height="14" rx=".5"/>
+    <rect x="29.8" y="32" width="2.4" height="14" rx=".5"/><rect x="34.4" y="32" width="1.3" height="14" rx=".5"/>
+    <rect x="37.8" y="32" width="3.4" height="14" rx=".5"/><rect x="43.2" y="32" width="1.3" height="14" rx=".5"/>
+    <rect x="46.6" y="32" width="2.6" height="14" rx=".5"/>
+    <rect x="13" y="24" width="20" height="3" rx="1.5" opacity=".85"/>
+  </g>
+</svg>

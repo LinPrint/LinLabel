@@ -1,0 +1,36 @@
+[Unit]
+Description=LinLabel – Etiketten erstellen und drucken
+Documentation=https://github.com/LinPrint/LinLabel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=linlabel
+Group=linlabel
+Environment=LINLABEL_ROOT=/opt/linlabel
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/opt/linlabel
+ExecStart=/usr/bin/python3 /opt/linlabel/linlabel.py serve
+Restart=on-failure
+RestartSec=3
+WatchdogSec=60
+TimeoutStartSec=60
+# Härtung
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/opt/linlabel/data /opt/linlabel/logs /opt/linlabel/config /opt/linlabel/backup /opt/linlabel/linlabel.ini
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

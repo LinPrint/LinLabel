@@ -1,0 +1,32 @@
+#!/bin/sh
+# LinLabel – nach dem Installieren/Aktualisieren
+set -e
+ROOT=/opt/linlabel
+ACCESS=/root/linlabel-zugang.txt
+case "$1" in
+  configure)
+    if ! getent passwd linlabel >/dev/null; then
+      useradd --system --home-dir "$ROOT" --no-create-home --shell /usr/sbin/nologin --user-group linlabel
+    fi
+    mkdir -p "$ROOT/data" "$ROOT/logs" "$ROOT/config" "$ROOT/backup"
+    chown -R linlabel:linlabel "$ROOT/data" "$ROOT/logs" "$ROOT/config" "$ROOT/backup"
+    chmod 750 "$ROOT/data" "$ROOT/config" "$ROOT/backup"
+    FIRST=0
+    [ -f "$ROOT/data/linlabel.db" ] || FIRST=1
+    if [ "$FIRST" = 1 ]; then
+      LINLABEL_ROOT="$ROOT" python3 "$ROOT/linlabel.py" init --quiet --access-file "$ACCESS"
+    else
+      LINLABEL_ROOT="$ROOT" python3 "$ROOT/linlabel.py" init --quiet
+    fi
+    [ -f "$ROOT/linlabel.ini" ] && chown linlabel:linlabel "$ROOT/linlabel.ini" && chmod 640 "$ROOT/linlabel.ini"
+    if [ -d /run/systemd/system ]; then
+      systemctl daemon-reload
+      systemctl enable linlabel.service >/dev/null 2>&1 || true
+      systemctl restart linlabel.service || true
+    fi
+    if [ "$FIRST" = 1 ] && [ -z "$LINLABEL_QUIET" ]; then
+      echo "LinLabel installiert – Zugangsdaten: $ACCESS"
+    fi
+    ;;
+esac
+exit 0

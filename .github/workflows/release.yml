@@ -1,0 +1,23 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests
+      - name: Version prüfen
+        run: |
+          V=$(grep -m1 '^VERSION = ' linlabel.py | cut -d'"' -f2)
+          [ "v$V" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} passt nicht zu VERSION $V"; exit 1; }
+      - run: bash packaging/build-deb.sh dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.deb
+            dist/*.deb.sha256
+          body_path: docs/RELEASE_NOTES_1.0.0.md

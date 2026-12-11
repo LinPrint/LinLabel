@@ -1,0 +1,14 @@
+Package: linlabel
+Version: @VERSION@
+Section: misc
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.9), openssl, ca-certificates
+Recommends: avahi-daemon
+Maintainer: adrithekid <noreply@linlabel.invalid>
+Homepage: https://github.com/LinPrint/LinLabel
+Description: LinLabel – Etiketten erstellen und drucken (Zebra ZPL)
+ Weboberfläche zum Gestalten und Drucken von Etiketten für Zebra-Drucker
+ (ZD410, ZD411 u.a.): Vorlagen, freier Editor, ASCII-Generator, Stapeldruck.
+ Druckt über LinPrint, Zebra Browser Print, einen Druckdienst per URL oder
+ direkt über TCP 9100. Läuft als systemd-Dienst mit HTTPS und Login.

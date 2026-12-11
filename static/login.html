@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinLabel – Anmelden</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js"></script>
+</head>
+<body>
+<main class="login-page">
+  <div class="login-card">
+    <div class="logo">
+      <img src="/static/logo.svg" alt="">
+      <div><b>LinLabel</b><span>Etiketten erstellen &amp; drucken</span></div>
+    </div>
+    <form id="login" autocomplete="on">
+      <label class="f">Benutzername
+        <input type="text" name="username" id="username" autocomplete="username" required autofocus>
+      </label>
+      <label class="f">Passwort
+        <input type="password" name="password" id="password" autocomplete="current-password" required>
+      </label>
+      <div id="msg" class="msg hidden" role="alert"></div>
+      <button class="btn primary" type="submit" id="go">Anmelden</button>
+    </form>
+    <div class="login-foot">
+      <span id="ver">LinLabel</span>
+      <div class="seg" id="theme-seg" aria-label="Darstellung">
+        <button type="button" data-t="auto" title="Automatisch">◐ Auto</button>
+        <button type="button" data-t="light" title="Hell">☀</button>
+        <button type="button" data-t="dark" title="Dunkel">☾</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/static/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# LinLabel – Beispielkonfiguration
+# Wird bei der Installation automatisch als /opt/linlabel/linlabel.ini angelegt.
+# Ändern am besten mit:  sudo linlabel config set BEREICH.SCHLÜSSEL WERT   (Liste: linlabel config list)
+
+[general]
+title = LinLabel
+language = de
+
+[network]
+# "::" = IPv4 und IPv6 auf allen Schnittstellen, "127.0.0.1" = nur lokal
+bind = ::
+http_port = 34400
+https_port = 34401
+https_enabled = true
+http_redirect = true
+
+[security]
+session_idle_minutes = 15
+session_max_hours = 12
+lockout_attempts = 5
+lockout_seconds = 300
+secret =
+
+[update]
+repo = LinPrint/LinLabel
+
+[logging]
+level = INFO
+retention_days = 14

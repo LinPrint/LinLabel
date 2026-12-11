@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinLabel</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><img src="/static/logo.svg" alt=""><div><b id="brand-title">LinLabel</b><span>Etiketten-Studio</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot" id="side-foot"></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="btn icon ghost menu-btn" id="menu-btn" aria-label="Menü">☰</button>
+      <div class="title" id="page-title"></div>
+      <div class="right row" style="gap:8px">
+        <span id="chain-badge"></span>
+        <div class="seg" id="theme-seg" aria-label="Darstellung: automatisch / hell / dunkel">
+          <button type="button" data-t="auto" title="Darstellung: automatisch (System)">Auto</button>
+          <button type="button" data-t="light" title="Darstellung: hell">☀</button>
+          <button type="button" data-t="dark" title="Darstellung: dunkel">☾</button>
+        </div>
+        <a class="btn sm ghost" href="#/konto" id="user-btn"></a>
+        <a class="btn sm" href="/logout">Abmelden</a>
+      </div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/vendor/bwip-js-min.js"></script>
+<script src="/static/render.js"></script>
+<script src="/static/printing.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
